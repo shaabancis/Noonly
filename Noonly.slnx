@@ -1,0 +1,35 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Noonly.Application.Contracts/Noonly.Application.Contracts.csproj" />
+    <Project Path="src/Noonly.Application/Noonly.Application.csproj" />
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <Project Path="src/Noonly.DbMigrator/Noonly.DbMigrator.csproj" />
+    <Project Path="src/Noonly.Domain.Shared/Noonly.Domain.Shared.csproj" />
+    <Project Path="src/Noonly.Domain/Noonly.Domain.csproj" />
+    <Project Path="src/Noonly.EntityFrameworkCore/Noonly.EntityFrameworkCore.csproj" />
+    <Project Path="src/Noonly.HttpApi.Client/Noonly.HttpApi.Client.csproj" />
+    
+    <Project Path="src/Noonly.HttpApi.Host/Noonly.HttpApi.Host.csproj" />
+    <Project Path="src/Noonly.HttpApi/Noonly.HttpApi.csproj" />
+    
+    
+    
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="test/Noonly.Application.Tests/Noonly.Application.Tests.csproj" />
+    <Project Path="test/Noonly.Domain.Tests/Noonly.Domain.Tests.csproj" />
+    <Project Path="test/Noonly.EntityFrameworkCore.Tests/Noonly.EntityFrameworkCore.Tests.csproj" />
+    <Project Path="test/Noonly.HttpApi.Client.ConsoleTestApp/Noonly.HttpApi.Client.ConsoleTestApp.csproj" />
+    
+    <Project Path="test/Noonly.TestBase/Noonly.TestBase.csproj" />
+    
+  </Folder>
+</Solution>
