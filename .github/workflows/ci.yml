@@ -1,0 +1,33 @@
+name: ci
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  governance:
+    name: SignalOS governance gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Install signalos validator
+        run: dotnet tool install -g SignalOS.NET.Validator.Cli
+      - name: Validate Constitution
+        run: signalos validate-constitution --path .signalos/CONSTITUTION.md --hash-anchor .signalos/AMENDMENTS.md
+
+  build:
+    name: build + test
+    runs-on: ubuntu-latest
+    needs: governance
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet restore
+      - run: dotnet build --configuration Release --no-restore
+      - run: dotnet test --configuration Release --no-build --verbosity normal

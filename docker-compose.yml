@@ -1,0 +1,67 @@
+# Noonly — local dev stack (SignalOS.NET canonical ports)
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "Str0ng!PassW0rd"
+    ports:
+      - "1433:1433"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P Str0ng!PassW0rd -Q 'SELECT 1' -N -C"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  authserver:
+    build:
+      context: .
+      dockerfile: src/Noonly.AuthServer/Dockerfile
+    ports:
+      - "44301:80"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  httpapi:
+    build:
+      context: .
+      dockerfile: src/Noonly.HttpApi.Host/Dockerfile
+    ports:
+      - "44300:80"
+    depends_on:
+      authserver:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost/health/ready || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  worker:
+    build:
+      context: .
+      dockerfile: src/Noonly.Worker/Dockerfile
+    ports:
+      - "44310:80"
+    depends_on:
+      httpapi:
+        condition: service_healthy
+
+  gateway:
+    build:
+      context: .
+      dockerfile: src/Noonly.Gateway/Dockerfile
+    ports:
+      - "44400:80"
+    depends_on:
+      httpapi:
+        condition: service_healthy
+
+  web:
+    build: ./angular
+    ports:
+      - "4200:4200"
+    depends_on:
+      httpapi:
+        condition: service_healthy
